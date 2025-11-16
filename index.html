@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revel Strategy Consulting - Landing Page & Client Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // REVEL TAILWIND CONFIGURATION
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'emerald-accent': '#047857', // Deep Emerald Green
+                        'rose-faint': '#F8F0F5',   // Very light, faint rose background
+                        'gold-leaf': '#C9B037',    // Elegant Gold for accents
+                        'jade-primary': '#004D40', // Dark Jade for text/accents and section backgrounds
+                        'jade-dark': '#00362A',
+                        'deep-teal': '#34736D', 
+                        'pale-yellow': '#FFFCEE',
+                        'dark-gray': '#4C4642',
+                        'light-gray': '#A59D92',
+                        'priority-high': '#4C4642',
+                        'priority-medium': '#C9B037', 
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* BRAND COLOR PALETTE (From previous steps) */
+        :root {
+            --revel-primary: #34736D;
+            --revel-secondary: #FFFCEE;
+            --revel-text-dark: #4C4642;
+            --revel-text-medium: #A59D92;
+            --emerald-accent: #047857;
+        }
+        
+        /* TYPOGRAPHY & BASE STYLES */
+        body { font-family: 'Inter', sans-serif; color: theme('colors.jade-primary'); }
+        .font-serif-mock { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background-color: theme('colors.jade-dark');
+            background-image: linear-gradient(135deg, rgba(201, 176, 55, 0.4) 0%, rgba(201, 176, 55, 0.1) 20%, rgba(0, 54, 42, 0.6) 50%, rgba(201, 176, 55, 0.1) 80%, rgba(201, 176, 55, 0.4) 100%), radial-gradient(circle at 70% 30%, rgba(248, 240, 245, 0.15) 0%, rgba(0, 54, 42, 0.8) 40%);
+            background-size: cover; background-position: center; position: relative; 
+        }
+        .gold-divider { height: 2px; background-color: theme('colors.gold-leaf'); box-shadow: 0 0 8px rgba(201, 176, 55, 0.5); }
+        .logo-frame { box-shadow: 0 0 30px rgba(201, 176, 55, 0.5); padding: 0.5rem; background: transparent; }
+
+        /* --- SLEEK CARD STANDARDS (Airbnb/IKEA inspired) --- */
+        .sleek-card {
+            /* Standardizing card look across services and partners */
+            @apply bg-white p-6 rounded-xl shadow-lg border-t-4 border-emerald-accent transition duration-300 transform hover:scale-[1.01] hover:shadow-xl;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Subtle lift for the floating effect */
+        }
+
+        /* HUB STYLES (Content View) */
+        #client-hub-section { display: none; } 
+        .sidebar-item-active { background-color: white; color: var(--revel-primary); font-weight: 800; }
+        
+        /* Styles for Markdown rendering inside #hub-content-area */
+        .hub-content-area h1 { font-size: 2.25rem; font-weight: 800; margin-bottom: 1rem; color: var(--revel-text-dark); border-bottom: 3px solid var(--revel-primary); padding-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+        .hub-content-area h2 { font-size: 1.75rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: var(--revel-primary); }
+        .hub-content-area h3 { font-size: 1.3rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--revel-primary); }
+        .hub-content-area p { margin-bottom: 1rem; line-height: 1.6; }
+        .hub-content-area ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .hub-content-area ul li::marker { color: var(--revel-primary); } 
+        .hub-content-area table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
+        .hub-content-area th, .hub-content-area td { padding: 0.8rem; border: 1px solid var(--revel-text-medium); text-align: left; }
+        .hub-content-area th { background-color: var(--revel-secondary); color: var(--revel-primary); font-weight: 700; }
+        .hub-content-area a { color: theme('colors.blue.600'); text-decoration: underline; font-weight: 600; }
+        
+        /* UPDATED CONTACT FORM STYLES (Sleek & Professional) */
+        .form-card { 
+            @apply bg-white p-10 rounded-2xl border-t-8 border-gold-leaf; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Strong shadow on card */
+        }
+        .input-revel { 
+            @apply w-full p-3 mb-4 rounded-lg border-2 transition duration-300 text-dark-gray font-serif;
+            border-color: theme('colors.light-gray'); /* Soft initial border */
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Very subtle initial lift */
+            
+            /* Focus styles: Stronger border and ring for visual feedback */
+            @apply focus:border-emerald-accent focus:ring-2 focus:ring-emerald-accent/50; 
+        }
+        .input-revel::placeholder {
+            @apply text-light-gray font-sans; /* Keep placeholder text modern/subtle */
+        }
+        .btn-revel-submit { 
+            @apply bg-emerald-accent text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 hover:bg-emerald-accent/80; 
+            box-shadow: 0 5px 15px rgba(4, 120, 87, 0.4);
+        }
+
+        /* NEW: Tiered Pricing Styles for Hub */
+        .tier-card {
+            @apply border border-gray-200 rounded-xl mb-4 overflow-hidden;
+        }
+        .price-accordion-header {
+            @apply flex justify-between items-center bg-pale-yellow p-4 cursor-pointer border-b border-jade-primary/10;
+        }
+        .price-accordion-header.active {
+            @apply bg-pale-yellow/70 border-emerald-accent; /* Highlight on active */
+        }
+        .price-accordion-content {
+            @apply p-4 bg-white border border-jade-primary/10 rounded-b-xl shadow-inner text-left text-dark-gray text-base;
+        }
+        .price-accordion-title {
+            @apply text-jade-primary font-bold text-lg;
+        }
+        .price-accordion-icon {
+            transition: transform 0.3s;
+        }
+        .price-accordion-header.active .price-accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-jade-primary font-sans antialiased">
+
+    <!-- Navigation Bar --><header class="sticky top-0 z-50 bg-white shadow-lg" id="public-header">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <a href="#home" class="flex items-center space-x-2">
+                    <img src="https://placehold.co/50x50/047857/ffffff?text=R" 
+                         alt="Revel Strategy Consulting Submark" 
+                         class="h-8 sm:h-10">
+                </a>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide uppercase">
+                <a href="#services" class="text-jade-primary hover:text-emerald-accent transition duration-300">Services</a>
+                <a href="#story" class="text-jade-primary hover:text-emerald-accent transition duration-300">My Story</a>
+                <!-- Link to Client Hub -->
+                <a href="#" id="client-portal-nav-link" onclick="showHub(event)" class="text-jade-primary hover:text-emerald-accent transition duration-300 font-bold bg-pale-yellow px-3 py-1 rounded-full text-deep-teal">CLIENT HUB ACCESS</a>
+                <a href="#realestate" class="text-jade-primary hover:text-emerald-accent transition duration-300">Real Estate</a>
+                <!-- UPDATED LINK: Points directly to the contact form section -->
+                <a href="#contact-us-form" class="nav-link btn-revel-submit rounded-full">Contact Now</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-jade-primary p-2 rounded-md hover:bg-rose-faint transition duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div id="main-content-area">
+
+        <!-- 1. HOME: The Connection Point (Hero Section) --><section id="home" class="hero-bg min-h-screen flex items-center justify-center p-8 text-center relative overflow-hidden">
+            <div class="relative z-10 max-w-5xl mx-auto">
+                
+                <!-- MAIN LOGO --><div class="inline-block logo-frame rounded-lg mb-10">
+                     <img src="https://placehold.co/400x100/047857/ffffff?text=R" 
+                         alt="Revel Strategy Consulting Main Logo" 
+                         class="h-24 sm:h-32 mx-auto">
+                </div>
+
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-serif text-white font-black tracking-tight mt-12 mb-10">
+                    Intuitive Strategy. <br class="sm:hidden">Real-World Results.
+                </h1>
+                
+                <div class="flex justify-center space-x-4 mb-16">
+                    <!-- NEW CTA: Call Button -->
+                    <a href="tel:2158216606" class="inline-block px-8 py-4 text-lg font-bold uppercase rounded-full bg-emerald-accent text-white shadow-xl transform transition duration-300 hover:scale-105 hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-accent focus:ring-opacity-50">
+                        Call
+                    </a>
+                    <!-- NEW CTA: Consultation Button -->
+                    <a href="https://calendly.com/getkamila/30min" target="_blank" class="inline-block px-8 py-4 text-lg font-bold uppercase rounded-full bg-gold-leaf text-jade-dark shadow-xl transform transition duration-300 hover:scale-105 hover:bg-gold-leaf/90 focus:outline-none focus:ring-4 focus:ring-gold-leaf focus:ring-opacity-50">
+                        Consultation
+                    </a>
+                </div>
+
+                <div class="mt-10">
+                    <blockquote class="text-lg font-serif italic text-gray-400">
+                        "Strategy is built on clarity. Clarity begins with alignment."
+                    </blockquote>
+                    <div class="w-24 gold-divider mx-auto mt-4 rounded-full"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SERVICES: The Pillars of Expertise --><section id="services" class="py-20 bg-rose-faint">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-serif font-bold text-center mb-16 text-jade-primary">
+                    The Pillars of Expertise
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+                    
+                    <!-- Pillar 1: Integrative Wellness Strategy -->
+                    <div class="sleek-card border-t-4 border-emerald-accent transform hover:scale-[1.01] transition duration-300">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-emerald-accent">Integrative Wellness Alignment</h3>
+                        <ul class="list-none space-y-2 text-gray-600 text-sm">
+                            <li>— Personal clarity and vision integration (Yoga principles)</li>
+                            <li>— Intuitive goal setting and emotional intelligence strategy</li>
+                            <li>— Overcoming limiting beliefs to unlock capacity</li>
+                        </ul>
+                        <a href="#home" class="mt-4 inline-block text-jade-primary font-bold hover:text-emerald-accent">Learn More →</a>
+                    </div>
+
+                    <!-- Pillar 2: Strategic Business & Tech Deployment -->
+                    <div class="sleek-card border-t-4 border-emerald-accent transform hover:scale-[1.01] transition duration-300">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-emerald-accent">Strategic Business & Tech Deployment</h3>
+                        <ul class="list-none space-y-2 text-gray-600 text-sm">
+                            <li>— IT and Software development strategy implementation</li>
+                            <li>— Operational efficiency and system architecture consulting</li>
+                            <li>— Negotiation-focused contract and deal structuring</li>
+                        </ul>
+                        <a href="#home" class="mt-4 inline-block text-jade-primary font-bold hover:text-emerald-accent">Learn More →</a>
+                    </div>
+
+                    <!-- Pillar 3: Curriculum Design & Education -->
+                    <div class="sleek-card border-t-4 border-emerald-accent transform hover:scale-[1.01] transition duration-300">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-emerald-accent">Curriculum Design & Education</h3>
+                        <ul class="list-none space-y-2 text-gray-600 text-sm">
+                            <li>— Custom learning architectures for organizational change</li>
+                            <li>— K-8 pedagogical integration and training expertise</li>
+                            <li>— Development of inclusive, user-centric programs (Advocates For Change)</li>
+                        </ul>
+                        <a href="#home" class="mt-4 inline-block text-jade-primary font-bold hover:text-emerald-accent">Learn More →</a>
+                    </div>
+
+                    <!-- Pillar 4: Real Estate & Life Transitions -->
+                    <div class="sleek-card border-t-4 border-emerald-accent transform hover:scale-[1.01] transition duration-300">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-emerald-accent">Real Estate & Life Transitions</h3>
+                        <ul class="list-none space-y-2 text-gray-600 text-sm">
+                            <li>— Market positioning backed by sharp negotiation skills</li>
+                            <li>— Strategic property acquisition and disposition advice</li>
+                            <li>— Guiding large personal and professional transitions</li>
+                        </ul>
+                        <a href="#home" class="mt-4 inline-block text-jade-primary font-bold hover:text-emerald-accent">Learn More →</a>
+                    </div>
+                </div>
+                <!-- NEW SECTION ADDED FOR WEB DESIGN SERVICES -->
+                <div id="design-services-placeholder" class="mt-16">
+                     <h2 class="text-4xl font-serif font-bold text-center mb-8 text-jade-primary">
+                        Strategic Web Design & Digital Polishing
+                     </h2>
+                     <!-- Corrected: Link to the form in the current document -->
+                     <div class="text-center">
+                        <a href="#contact-us-form" class="text-emerald-accent font-bold hover:text-jade-primary transition duration-300">
+                            View Design Packages and Pricing →
+                        </a>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MY STORY: The Credibility Builder (The Architect) --><section id="story" class="py-20 bg-jade-primary text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-full">
+                    <h2 class="text-4xl font-serif font-bold mb-6 text-gold-leaf">
+                        Meet The Intuitive Architect
+                    </h2>
+                    <div class="w-16 gold-divider mb-6"></div>
+                    <p class="text-lg mb-6 text-gray-300">
+                        I am a <strong>mother of four children, and an ASD Mom</strong>. This requires a relentless focus on <strong>strategic clarity and tangible results</strong>. This life experience has sharpened my <strong>negotiation skills, intuitive judgment, and capacity for accommodation</strong>—qualities I integrate into every client engagement. Caretaking prepared me for strategy; strategy allows us to <strong>revel</strong>.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://calendly.com/getkamila/30min" target="_blank" class="text-emerald-accent font-bold hover:text-gold-leaf transition duration-300 py-2 px-4 border border-emerald-accent rounded-full hover:bg-emerald-accent hover:text-white">
+                            Schedule Consultation
+                        </a>
+                        <a href="tel:2158216606" class="text-emerald-accent font-bold hover:text-gold-leaf transition duration-300 py-2 px-4 border border-emerald-accent rounded-full hover:bg-emerald-accent hover:text-white">
+                            Call
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PARTNERS & PROJECTS: The Proof of Impact --><section id="partners" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-serif font-bold mb-12 text-jade-primary">
+                    Proof of Impact: Projects & Affiliations
+                </h2>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <!-- Updated to use sleek-card class -->
+                    <div class="sleek-card border-t-4 border-emerald-accent transform hover:scale-[1.01] transition duration-300">
+                        <div class="text-5xl mb-4 text-emerald-accent font-serif">U</div>
+                        <h3 class="text-xl font-serif font-bold mb-2">Project U (Creator)</h3>
+                        <p class="text-gray-600 mb-4">
+                            A core initiative focused on deep, personal alignment to clear the path for <strong>academic and professional success</strong>.
+                        </p>
+                        <a href="https://projectuphl.netlify.app/" target="_blank" class="text-sm font-bold text-jade-primary hover:text-emerald-accent">
+                            Explore Project U Principles &rarr;
+                        </a>
+                    </div>
+
+                    <div class="sleek-card border-t-4 border-emerald-accent transform hover:scale-[1.01] transition duration-300">
+                        <svg class="h-10 w-10 mx-auto mb-4 text-emerald-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <h3 class="text-xl font-serif font-bold mb-2">Advocates For Change (Principal)</h3>
+                        <p class="text-gray-600 mb-4">
+                            Curriculum design and strategic guidance for organizations committed to growth and equity.
+                        </p>
+                        <a href="https://afcphl.netlify.app/" target="_blank" class="text-sm font-bold text-jade-primary hover:text-emerald-accent">
+                            View Curriculum Focus &rarr;
+                        </a>
+                    </div>
+
+                    <div class="sleek-card border-t-4 border-emerald-accent transform hover:scale-[1.01] transition duration-300">
+                        <svg class="h-10 w-10 mx-auto mb-4 text-gold-leaf" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 4V2m-2 7h2m-4 0h2m-2 0h2m-2 0h2M12 21V9m-2 7h2m-4 0h2m-2 0h2m-2 0h2M7 4h10a2 2 0 012 2v2a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"></path></svg>
+                        <h3 class="text-xl font-serif font-bold mb-2">Trusted Affiliations</h3>
+                        <p class="text-gray-600 mb-4">
+                            Leveraging a network of IT, Educational, and Strategic partners for holistic delivery.
+                        </p>
+                        <a href="tel:2158216606" class="text-sm font-bold text-jade-primary hover:text-emerald-accent">
+                            Call Now &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. REAL ESTATE (KW) --><section id="realestate" class="py-20 bg-rose-faint">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center sleek-card border-t-8 border-gold-leaf transform hover:scale-[1.0] transition duration-300">
+                <h2 class="text-4xl font-serif font-bold mb-4 text-jade-primary">
+                    Real Estate Strategy
+                </h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    My work extends to the tangible world through strategic real estate advising. My negotiation acumen and deep understanding of transitions are key to delivering exceptional results in the market.
+                </p>
+                <a href="https://kamilaahmad.kw.com" target="_blank" class="inline-block px-8 py-3 text-lg font-bold uppercase rounded-lg bg-jade-primary text-gold-leaf shadow-lg transform transition duration-300 hover:bg-emerald-accent hover:text-white">
+                    Visit kamilaahmad.kw.com &rarr;
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. INSIGHTS (Placeholder) --><section id="insights" class="py-20 bg-jade-primary text-white text-center">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-serif font-bold mb-6 text-emerald-accent">
+                    Thought Leadership
+                </h2>
+                <div class="w-16 gold-divider mx-auto mb-8"></div>
+                <p class="text-lg text-gray-400 mb-8">
+                    The Insights platform is currently being architected. Please check back soon for articles on integrated strategy, digital transformation, and capacity building.
+                </p>
+                <a href="tel:2158216606" class="text-gold-leaf font-bold hover:text-white transition duration-300">
+                    Call &rarr;
+                </a>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT FORM INTEGRATION -->
+        <section id="contact-us-form" class="py-20 bg-rose-faint">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-serif font-bold text-center mb-4 text-jade-primary">
+                    Initiate Your Strategic Consultation
+                </h2>
+                <div class="gold-divider w-24 mx-auto mb-8"></div>
+                <p class="text-xl text-dark-gray mb-8 text-center">
+                    Tell us about your project or your strategic growth challenge.
+                </p>
+
+                <!-- CONTACT FORM -->
+                <form id="revel-contact-form" action="https://formspree.io/f/xpwkzalr" method="POST" class="form-card">
+                    <h3 class="text-2xl font-serif font-bold mb-6 text-emerald-accent">General Inquiry</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-x-6">
+                        <!-- Contact Details -->
+                        <div>
+                            <input type="text" name="Name" placeholder="Full Name" required class="input-revel">
+                            <input type="email" name="Email" placeholder="Email Address" required class="input-revel">
+                        </div>
+                        
+                        <!-- Inquiry Type -->
+                        <div>
+                            <input type="tel" name="Phone" placeholder="Phone Number (Optional)" class="input-revel">
+                            <select name="Inquiry Type" required class="input-revel appearance-none">
+                                <option value="" disabled selected>Select Inquiry Type...</option>
+                                <option value="Strategic Consulting">Strategic Consulting</option>
+                                <option value="Real Estate/Investment">Real Estate/Investment</option>
+                                <option value="Education/Curriculum">Education/Curriculum</option>
+                                <option value="Project U Partnership">Project U Partnership</option>
+                                <option value="General Question">General Question</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Message -->
+                    <textarea name="Message" placeholder="Describe your needs or goals..." rows="5" required class="input-revel"></textarea>
+                    
+                    <!-- Honeypot field -->
+                    <input type="text" name="_gotcha" style="display:none" />
+
+                    <button type="submit" class="btn-revel-submit w-full text-lg mt-4">
+                        Send Consultation Request
+                    </button>
+                </form>
+                
+                <!-- Success Message Display -->
+                <p id="revel-form-success-message" class="text-center hidden p-4 mt-6 bg-emerald-accent/20 rounded-lg text-emerald-accent font-bold">
+                    Thank you! Your inquiry has been successfully sent. We will be in touch shortly.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer --><footer class="bg-jade-dark text-gray-500 py-10" id="public-footer">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2025 Revel Strategy Consulting. All Rights Reserved. | <a href="#home" class="text-gold-leaf hover:text-emerald-accent">Privacy Policy</a></p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- ======================================================= -->
+    <!-- START: CLIENT HUB INTEGRATION (Initially Hidden)        -->
+    <!-- ======================================================= -->
+    <section id="client-hub-section" style="display: none;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+            <div class="flex flex-col lg:flex-row bg-white shadow-2xl rounded-xl overflow-hidden">
+                
+                <!-- Hub Sidebar Navigation -->
+                <nav id="hub-sidebar" class="w-full lg:w-64 text-white z-10 lg:h-auto" style="background-color: var(--revel-primary);">
+                    <div class="p-4 pt-6 space-y-2">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider mb-4" style="color: var(--revel-secondary);">Legacy Builder Pillars</h3>
+                        <!-- Navigation Links -->
+                        <a href="#" data-file="index" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 sidebar-item-active" onclick="loadHubContent(event, 'index')">
+                            Hub Overview (Home)
+                        </a>
+                        <a href="#" data-file="philly_funding_roadmap" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 text-white" onclick="loadHubContent(event, 'philly_funding_roadmap')">
+                            1. Philly Funding Roadmap
+                        </a>
+                        <a href="#" data-file="peace_of_mind_planner" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 text-white" onclick="loadHubContent(event, 'peace_of_mind_planner')">
+                            2. Peace of Mind Planner
+                        </a>
+                        <a href="#" data-file="community_impact_blueprint" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 text-white" onclick="loadHubContent(event, 'community_impact_blueprint')">
+                            3. Community Impact Blueprint
+                        </a>
+                        <a href="#" data-file="service_contract_template" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 text-white" onclick="loadHubContent(event, 'service_contract_template')">
+                            4. Service Contract Template
+                        </a>
+                        <a href="#" data-file="delegation_guide" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 text-white" onclick="loadHubContent(event, 'delegation_guide')">
+                            5. Delegation Guide
+                        </a>
+                        <a href="#" data-file="diversification_matrix" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 text-white" onclick="loadHubContent(event, 'diversification_matrix')">
+                            6. Diversification Matrix
+                        </a>
+                        <a href="#" data-file="strategic_web_design" class="block py-3 px-4 rounded-lg text-sm transition duration-150 ease-in-out hover:opacity-90 text-white" onclick="loadHubContent(event, 'strategic_web_design')">
+                            7. Web Design & Digital Polishing
+                        </a>
+                        <!-- NEW EXIT LINK IN SIDEBAR -->
+                        <div class="pt-6 mt-6 border-t border-white/50">
+                            <a href="#" onclick="hideHub(event)" class="block py-3 px-4 rounded-lg text-sm font-bold text-gold-leaf hover:bg-white hover:text-deep-teal transition duration-150 ease-in-out">
+                                Return to Revel Home
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Hub Content Area -->
+                <main class="flex-1 p-6 sm:p-8 lg:p-10">
+                    <div class="hub-content-area" id="hub-content-area">
+                        <!-- Hub content rendered here by JavaScript -->
+                        <h1 style="border-bottom: 3px solid var(--revel-primary);">Welcome to the Hub</h1>
+                        <p>Loading...</p>
+                    </div>
+                    
+                    <!-- NEW EXIT LINK AT BOTTOM OF CONTENT -->
+                    <div class="mt-8 pt-4 border-t border-gray-200 text-center">
+                        <a href="#" onclick="hideHub(event)" class="text-deep-teal font-semibold hover:text-emerald-accent">
+                            Return to Revel Consulting Home Page
+                        </a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+    <!-- ======================================================= -->
+    <!-- END: CLIENT HUB INTEGRATION                             -->
+    <!-- ======================================================= -->
+
+    <script>
+        // --- ASSET CONTENT DATA (ALL ASSETS ARE DEFINED HERE) ---
+        const contentData = {
+            'index': `
+# Welcome to The Revel Legacy Builder Hub
+
+**Empowering Black and Brown Entrepreneurs in Greater Philadelphia to Own Their Future.**
+
+The Revel Legacy Builder Hub is your central operating system for achieving commercial ownership, building sustainable wealth, and celebrating your legacy. We directly address the core challenges facing our community: **Funding Access, Operational Burnout, and Local Visibility.**
+
+## Our Core Framework: Legacy Builder Pillars
+
+Every resource within this Hub is designed using our five Core Values—Empowerment, Wellness, Community, Transparency, and Resourcefulness—to drive you toward three outcomes: **Funding, Systemization, and Ownership.**
+
+---
+
+### **Navigate Your Resources**
+
+| Pillar Focus | The Resource | What It Solves |
+| :--- | :--- | :--- |
+| **Funding & Ownership** | [1. Commercial Funding: philly_funding_roadmap](philly_funding_roadmap) | **Lack of Funding Access.** A curated guide to local, community-focused capital. |
+| **Wellness & Sustainability** | [2. Peace of Mind Planner: peace_of_mind_planner](peace_of_mind_planner) | **Operational Burnout.** Strategies for delegation and integrating mandatory self-care. |
+| **Local Impact & Visibility** | [3. Community Impact Blueprint: community_impact_blueprint](community_impact_blueprint) | **Limited Local Visibility.** Steps to build trust and leverage local partnerships. |
+| **Systemize & Delegate** | [4. Service Contract Template: service_contract_template](service_contract_template) | **Scaling through HR.** The essential legal framework for engaging contractors transparently. |
+| **Systemize & Delegate** | [5. Delegation Guide: delegation_guide](delegation_guide) | **Eliminating Burnout.** Practical steps for transferring tasks effectively (HR-First). |
+| **Systemize & Delegate** | [6. Diversification Matrix: diversification_matrix](diversification_matrix) | **Financial Resilience.** A strategy to build sustainable, multi-stream revenue. |
+| **Web Design & Digital Polishing** | [7. Strategic Web Design: strategic_web_design](strategic_web_design) | **Tacky Design & Slow Speed.** Implement professional templates and performance optimization. |
+
+---
+
+> **Ready to build?** Click on any resource above to start leveraging the Hub and scale your legacy today.
+            `,
+            'philly_funding_roadmap': `
+# The Philadelphia Funding Roadmap: Fueling Your Commercial Legacy
+
+**Welcome to the Revel Legacy Builder Hub!** The first step toward achieving commercial ownership is securing the right capital. This roadmap is tailored for **Black and Brown entrepreneurs in the Greater Philadelphia area**, focusing on sources that prioritize community impact and sustainable growth.
+
+## I. Foundation: Audit & Preparation (Transparency)
+
+Before seeking funds, you must be audit-ready. **Transparency** is key to trust.
+
+* **Establish Business Credit:** Separate personal and business finances immediately. Open a business checking account and secure a business credit card.
+* **The 3-Year Projection:** Lenders and investors demand clarity. Create detailed financial projections (P&L, Cash Flow) for the next 36 months, proving the funding will lead to sustainable scaling.
+* **Legal Structure Check:** Ensure your LLC or Corporation is current, and your Articles of Incorporation are filed correctly with the state of Pennsylvania.
+
+## II. Local & Specialized Funding Streams (Community)
+
+Skip the national banks initially and look where the community is investing.
+
+| Source | Focus | Typical Range | Application Note |
+| :--- | :--- | :--- | :--- |
+| **Community Development Financial Institutions (CDFIs)** | Focus on underserved markets. Often offer technical assistance alongside capital. | $5,000 - $250,000 | **Highly Recommended!** Check out PIDC, The Enterprise Center, or specific Black-led CDFIs in the region. |
+| **Philly Microloan Programs** | Small capital for equipment, inventory, or working capital. Easier approval process. | $1,000 - $35,000 | Look for programs affiliated with local BIDs (Business Improvement Districts) or neighborhood revitalization funds. |
+| **Angel Investors/VCs (Targeted Networks)** | Equity funding for high-growth potential businesses. | $100,000+ | Prioritize networks that specifically support diverse founders (e.g., melanin-focused funds or impact investors in Philly). |
+| **Non-Dilutive Grants** | Funding that doesn't require repayment or equity. Highly competitive. | Varies | Regularly check for grants from the City of Philadelphia (e.g., Commerce Department) and regional foundations supporting minority business growth. |
+
+## III. Ownership & Legacy Access
+
+Commercial ownership is the ultimate goal. Funding for this differs from operational capital.
+
+* **SBA 504 Loan Program:** Excellent for purchasing major fixed assets, like **commercial real estate** or heavy machinery. This supports long-term wealth building and ownership.
+* **Partnering for Property:** Explore joint ventures (JVs) with local developers or other minority-owned businesses to collectively purchase and develop commercial property, spreading risk and celebrating **Community** ownership.
+
+> Action Item: Dedicate one hour this week to research three local CDFIs or grant programs mentioned above. Create a tracker to manage deadlines and document submissions.
+            `,
+            'peace_of_mind_planner': `
+# The Peace of Mind Planner: Integrating Wellness for Sustainable Legacy
+
+<strong>Operational burnout</strong> is the silent killer of entrepreneurial legacies. The <strong>Legacy Builder Hub</strong> insists that <strong>Wellness</strong> is not a luxury; it is a <strong>Core Resource</strong>. Use this planner to embed self-care into your operational strategy.
+
+## I. Audit Your Energy, Not Just Your Calendar
+
+Identify tasks that drain you versus tasks that energize you.
+
+| Task Type | Examples | Energy Rating (1-10) | Delegation/System Recommendation |
+| :--- | :--- | :--- | :--- |
+| **Low-Value/High-Drain** | Email triage, repetitive data entry, running errands. | 1-4 | **Delegate:** To a VA or contractor. **Systemize:** Use automation software. |
+| **High-Value/High-Drain** | Negotiation, sales calls, complex problem-solving. | 5-7 | **Limit:** Schedule dedicated, non-interrupted blocks. **Integrate Self-Care:** Follow immediately with a 15-minute break. |
+| **High-Value/High-Energy** | Vision casting, mentoring, relationship building. | 8-10 | **Maximize:** Schedule these tasks when you're at your best (e.g., first thing in the morning). |
+
+## II. The Power of "Non-Negotiable Self-Care" (Wellness)
+
+Schedule self-care with the same seriousness as a client meeting.
+
+* **The 30-Minute Boundary:** Book 30 minutes every day for non-work-related activity (walking, meditation, reading). **This slot is non-cancellable.**
+* **Digital Sunset:** Establish a time (e.g., 8:00 PM) when all work-related apps and notifications are turned off. This promotes mental and emotional recovery.
+* **Weekly Reflection:** Use a simple journal prompt every Sunday: "What did I accomplish this week that brought me joy, and what will I eliminate next week that brought me stress?"
+
+## III. Delegating for Peace (Empowerment)
+
+Delegation isn't just about efficiency; it's about reclaiming your time for the highest-leverage work and **Wellness**.
+
+> STOP: The "Only I Can Do It" Myth
+>
+> If a task can be done 80% as well by someone else, it should be delegated. Your 20% savings in time can be reinvested into strategic thinking, relationships, or your personal well-being. That is true **Empowerment**.
+
+* **Integrate Movement:** Set a timer to stand and stretch every 90 minutes. Physical breaks boost mental clarity and combat burnout.
+            `,
+            'community_impact_blueprint': `
+# The Community Impact Blueprint: Visibility, Trust, and Local Legacy
+
+**Visibility** is vital for growth. Revel clients achieve this by embedding themselves into the fabric of the **Community**. This blueprint ensures your business is seen not just as a service provider, but as a neighborhood asset.
+
+## I. Mapping Your Philly Impact Zone (Community)
+
+Define the specific area and demographics you serve in Greater Philadelphia.
+
+* **Identify Local Anchors:** Name the nearest community centers, Black/Brown-owned shops, schools, or churches in your impact radius. These are your potential partners.
+* **The "Resource Exchange":** Instead of simple sponsorship, define a reciprocal relationship. Example: "We offer pro-bono consultation to the local community center in exchange for cross-promotion to their mailing list."
+* **Visibility Metrics:** Track referrals from community partners and local events attended. **Local trust is your highest-return marketing investment.**
+
+## II. Testimonials & Legacy Storytelling (Transparency)
+
+Address the pain point of limited visibility by creating intentional, authentic narratives.
+
+* **The Legacy Snapshot:** Don't just ask, "How was the service?" Ask: **"How did our service help you create a better future for yourself or your family?"** This frames your work around ownership and legacy.
+* **Geographic Tagging:** When sharing client successes online, actively tag the Philadelphia neighborhood where the impact occurred (e.g., "Proudly helping a business owner in North Philly scale!"). This strengthens local SEO and **Community** relevance.
+* **Host an 'Empowerment Hour':** Offer a free, short workshop (online or in person) on your expertise (e.g., "The Power of the Simple Budget") at a local library or coffee shop. This demonstrates **Resourcefulness** and builds trust.
+
+## III. Measuring True Community Return
+
+Move beyond sales figures to quantify local impact.
+
+* **Local Hire Metric:** Track the percentage of your contractors, partners, and employees who reside within 10 miles of your business or in Philadelphia proper.
+* **Small Vendor Commitment:** Commit to spending a minimum percentage of your operational budget (e.g., 20%) with other certified minority-owned businesses in the area. This is **Empowerment** in action.
+
+> Action Item: Identify one local business event or neighborhood cleanup initiative in the next 30 days and commit to attending/sponsoring.
+            `,
+            'service_contract_template': `
+# Service Contract Template: Systemizing Human Resources with Transparency
+
+This template ensures you are protected, compliant, and **Transparent** when delegating tasks to external contractors. This is a foundational step in your **Systemize & Delegate** strategy.
+
+---
+
+### **[YOUR COMPANY LEGAL NAME] - Independent Contractor Agreement**
+
+This Agreement is made as of [Date] between:
+
+**Client/Company:** [Your Company Legal Name] (hereinafter "The Client")
+**Address:** [Your Business Address]
+
+**Contractor:** [Contractor's Full Legal Name] (hereinafter "The Contractor")
+**Address:** [Contractor's Address]
+
+## 1. Services & Scope of Work (The "What")
+
+The Client retains the Contractor to provide the following services (the "Services"):
+
+* **Detailed Services:** [List specific tasks, e.g., "Social Media Management for Instagram & LinkedIn," "Weekly Blog Post Drafts (800 words minimum)," "Bookkeeping reconciliation in Quickbooks."]
+* **Project Goal/Deliverables:** [Define the measurable outcome, e.g., "Increase Instagram engagement by 15% within 90 days."]
+* **Exclusions:** [List tasks the Contractor is explicitly NOT responsible for, preventing scope creep.]
+
+## 2. Term & Termination
+
+* **Term:** This Agreement shall commence on [Start Date] and continue until [End Date] or until the completion of the Services, unless terminated earlier as provided herein.
+* **Termination:** Either party may terminate this Agreement with [Number] days written notice. Upon termination, The Client shall pay The Contractor for all Services satisfactorily completed up to the date of termination.
+
+## 3. Compensation & Payment (Transparency)
+
+* **Rate:** The Client agrees to pay the Contractor:
+    * **Option A (Hourly):** $[Rate] per hour, not to exceed [Max Hours] per week/month.
+    * **Option B (Flat Fee):** A fixed fee of $[Amount] for the entirety of the Services.
+    * **Option C (Retainer):** A monthly retainer of $[Amount] for up to [Max Hours] of service.
+* **Payment Schedule:** Invoices must be submitted on the [Day/Date] of each month and will be paid within **[Number] days** of receipt.
+
+## 4. Independent Contractor Status (CRITICAL)
+
+The Contractor is and shall remain an **Independent Contractor** with respect to the Client. Nothing in this Agreement shall be construed as creating an employer-employee relationship.
+
+* **Taxes:** Contractor shall be solely responsible for all federal, state, and local taxes, including income and self-employment taxes.
+* **Insurance:** Contractor must maintain their own liability insurance.
+
+---
+**IN WITNESS WHEREOF**, the parties have executed this Agreement on the dates set forth below.
+
+Client Signature: ___________________ Date: ________________
+Contractor Signature: ___________________ Date: ________________
+            `,
+            'delegation_guide': `
+# The Resourceful Delegation Guide: Moving Past Burnout to Empowerment
+
+You can't achieve commercial ownership while drowning in tasks. This guide focuses on the *human system* of delegation, ensuring you transfer tasks effectively and empower your team (Core Values: **Empowerment**, **Resourcefulness**).
+
+## Phase 1: Identify & Prepare (The HR-First Strategy)
+
+1.  **The "80/20" Task Audit:** List all tasks performed in a week. Highlight the **20%** that generate **80%** of your revenue (e.g., sales, vision-casting). These are the tasks **YOU** keep. Delegate everything else.
+2.  **Define the Delegation "Why":** For each delegated task, write down the goal. (e.g., *Goal: Delegate invoicing to free up 5 hours/week for client strategy*).
+3.  **Create the Standard Operating Procedure (SOP):** Document the process for the task in a simple, step-by-step format. Use a shared digital drive (like Google Drive) for all SOPs.
+
+## Phase 2: Transfer & Train (Transparency & Communication)
+
+Effective delegation is about clarity, not complexity.
+
+| Step | Action | **Revel Tip** |
+| :--- | :--- | :--- |
+| **1. The "What" & "Why"** | Explain the task, the goal, and *why* it matters to the big picture (Legacy). | Enhances team commitment and **Empowerment**. |
+| **2. The "How" (Show)** | Walk the person through the SOP/process, then have them execute one step in front of you. | Ensures the process is clear and the contractor/employee is comfortable. |
+| **3. The "Deadline & Check-in"** | Assign the deliverable date and schedule a mid-point check-in time. | Provides a safety net; don't wait until the deadline to discover an issue (**Transparency**). |
+| **4. Provide Tools** | Grant access to the required *technology* (e.g., Asana, CRM, shared passwords). | **Tech as an Enabler:** Tools make delegation accountable and trackable. |
+
+## Phase 3: Review & Refine
+
+* **Accept 80%:** If the delegated task meets 80% of your ideal standard, accept it and provide constructive feedback on the remaining 20%. **Resist re-doing the work yourself!**
+* **Feedback Loop:** Dedicate 10 minutes weekly to solely discuss *processes* with your team. Ask: "What slowed you down this week?" This is how you cultivate **Resourcefulness** in your team.
+            `,
+            'diversification_matrix': `
+# The Diversification Matrix: Building Sustainable, Multi-Stream Revenue
+
+Commercial ownership requires financial resilience. The **Legacy Builder Hub** uses this matrix to identify and prioritize new revenue streams that minimize risk and maximize existing knowledge (**Resourcefulness**).
+
+## I. Audit Your Core Competency (Resourcefulness)
+
+Your existing knowledge is your best asset for diversification.
+
+* **Core IP/Know-How:** What specific, unique expertise does your business possess? (e.g., "Deep understanding of Philly zoning laws," "Proprietary marketing funnel for food vendors.")
+* **Existing Assets:** Do you own content, templates, client lists, or specialized software that can be packaged and sold separately?
+
+## II. The 3 Pillars of Revenue Diversification
+
+Analyze your current revenue stream (Pillar 1) and plot your next move based on effort and potential.
+
+| Pillar | Strategy | Description | Effort/Risk Profile |
+| :--- | :--- | :--- | :--- |
+| **1. Service/Product (Core)** | **Current Model:** 1:1 consulting, custom goods, physical service. | The foundation of your business. *Goal: Systemize for scaling.* | High Effort, High Risk (Relies solely on your time) |
+| **2. Digital/Knowledge (Resourcefulness)** | **Digital Assets:** Templates, e-books, online courses, paid webinars. | Low cost to produce, high-profit margin after creation. **Tech as an Enabler.** | High Upfront Effort, Low Ongoing Risk |
+| **3. Recurring/Subscription (Sustainability)** | **Retainers, Maintenance Contracts, Membership/Community Access.** | Predictable, stable income. Smooths out cash flow fluctuations. | Moderate Effort, High Value for Ownership |
+
+## III. Revenue Stream Priority Matrix
+
+Prioritize your next diversification move using your existing assets:
+
+| Revenue Stream Idea | Alignment with Core IP | Investment/Effort Needed | Priority (1-3) |
+| :--- | :--- | :--- | :--- |
+| **Idea 1:** [e.g., Selling your internal **service contract template**] | High | Low - Moderate (Requires packaging) | **P1: Quick Win** |
+| **Idea 2:** [e.g., Offering a **group coaching** model instead of 1:1] | High | Moderate (Requires scheduling/new content structure) | **P2: Scaling Strategy** |
+| **Idea 3:** [e.g., Launching a low-cost, automated **SaaS tool**] | Low - Moderate | High (Requires development) | **P3: Long-Term Goal** |
+
+> Action Item: Focus on a Pillar 2 strategy. Can you turn one successful internal process (like this Diversification Matrix) into a paid template or mini-course?
+            `,
+            'strategic_web_design': `
+# 7. Strategic Web Design & Digital Polishing
+
+**Your Website as a Strategic Asset: Fast, Sleek, and Functional.**
+
+We offer web design and digital polishing services built on the reliable, high-performance static site template developed by Revel Strategy Consulting. We focus on speed, clarity, and conversion—the aesthetic standards of successful global brands like Airbnb and IKEA.
+
+## I. Our Value Proposition: Template-as-a-Service (TaaS)
+
+We eliminate the 6-8 week lead time and complexity of traditional web development by using our pre-optimized, modular system. We sell **Speed, Reliability, and Strategic Clarity.**
+
+## II. Service Tiers: Focused Digital Polishing
+
+---
+
+<div class="grid md:grid-cols-1 gap-6 text-dark-gray text-base mx-auto max-w-lg">
+
+    <!-- Tier 1: Core Deployment -->
+    <div class="tier-card">
+        <div id="tier-1-header" class="price-accordion-header" role="button" onclick="togglePricing('tier-1')">
+            <span class="price-accordion-title">Tier 1: Core Deployment</span>
+            <span class="text-emerald-accent font-bold">View Details →</span>
+            <svg class="w-5 h-5 text-jade-primary price-accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+        <div id="tier-1-content" class="price-accordion-content hidden">
+            <h4 class="text-xl font-serif text-gold-leaf font-bold mb-2">$1,500 - $2,500</h4>
+            <ul class="list-disc ml-4 space-y-1">
+                <li>Deploying the Revel template structure (HTML/Tailwind)</li>
+                <li>Client logo, color palette, and pre-written content injected.</li>
+                <li>Integration of one external tool (e.g., Calendly link).</li>
+                <li>**Ideal for:** Fast launch/MVP.</li>
+            </ul>
+            <a href="#contact-us-form" class="btn-revel-submit inline-block text-sm mt-4 px-6 py-2 rounded-full">Inquire about Core Deployment</a>
+        </div>
+    </div>
+
+    <!-- Tier 2: Strategic Builder (Recommended) -->
+    <div class="tier-card">
+        <div id="tier-2-header" class="price-accordion-header" role="button" onclick="togglePricing('tier-2')">
+            <span class="price-accordion-title text-emerald-accent">Tier 2: Strategic Builder (Recommended)</span>
+            <span class="text-emerald-accent font-bold">View Details →</span>
+            <svg class="w-5 h-5 text-jade-primary price-accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+        <div id="tier-2-content" class="price-accordion-content hidden">
+            <h4 class="text-xl font-serif text-gold-leaf font-bold mb-2">$3,500 - $5,000</h4>
+            <ul class="list-disc ml-4 space-y-1">
+                <li>**Includes Tier 1**</li>
+                <li>Professional Image Optimization (using Cloudinary/DAM standards).</li>
+                <li>Full Content Strategy Mapping (defining headers/CTAs).</li>
+                <li>Full Formspree Form Integration.</li>
+                <li>**Ideal for:** Professional positioning/Lead generation.</li>
+            </ul>
+            <a href="#contact-us-form" class="btn-revel-submit inline-block text-sm mt-4 px-6 py-2 rounded-full">Inquire about Strategic Builder</a>
+        </div>
+    </div>
+
+    <!-- Tier 3: Enterprise Opulence -->
+    <div class="tier-card">
+        <div id="tier-3-header" class="price-accordion-header" role="button" onclick="togglePricing('tier-3')">
+            <span class="price-accordion-title">Tier 3: Enterprise Opulence</span>
+            <span class="text-gold-leaf font-bold">View Details →</span>
+            <svg class="w-5 h-5 text-jade-primary price-accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+        <div id="tier-3-content" class="price-accordion-content hidden">
+            <h4 class="text-xl font-serif text-gold-leaf font-bold mb-2">Custom Project (Starts at $6,000)</h4>
+            <ul class="list-disc ml-4 space-y-1">
+                <li>**Includes Tier 2**</li>
+                <li>Ongoing Quarterly Performance Audits.</li>
+                <li>Custom Feature Development (e.g., customized content sections or advanced CSS micro-animations).</li>
+                <li>**Starts at $6,000.**</li>
+            </ul>
+            <a href="#contact-us-form" class="btn-revel-submit inline-block text-sm mt-4 px-6 py-2 rounded-full">Request Enterprise Opulence Proposal</a>
+        </div>
+    </div>
+</div>
+
+## III. Initiate Your Design Project
+
+Ready to launch a fast, professional digital presence built on proven strategy?
+
+---
+
+<form id="revel-contact-form-hub" action="https://formspree.io/f/xpwkzalr" method="POST" class="form-card">
+    <h3 class="text-2xl font-serif font-bold mb-6 text-emerald-accent">Strategic Design Inquiry</h3>
+    
+    <div class="grid md:grid-cols-2 gap-x-6">
+        <div>
+            <input type="text" name="Name" placeholder="Full Name" required class="input-revel">
+            <input type="email" name="Email" placeholder="Email Address" required class="input-revel">
+        </div>
+        
+        <div>
+            <input type="tel" name="Phone" placeholder="Phone Number (Optional)" class="input-revel">
+            <select name="Inquiry Type" required class="input-revel appearance-none">
+                <option value="" disabled selected>Select Desired Tier...</option>
+                <option value="Tier 1: Core Deployment">Tier 1: Core Deployment</option>
+                <option value="Tier 2: Strategic Builder">Tier 2: Strategic Builder</option>
+                <option value="Tier 3: Enterprise Opulence">Tier 3: Enterprise Opulence</option>
+            </select>
+        </div>
+    </div>
+
+    <textarea name="Message" placeholder="Briefly describe your business needs and primary audience..." rows="5" required class="input-revel"></textarea>
+    
+    <input type="text" name="_gotcha" style="display:none" />
+
+    <button type="submit" class="btn-revel-submit w-full text-lg mt-4">
+        Request Design Proposal
+    </button>
+</form>
+
+<p id="revel-form-success-message-hub" class="text-center hidden p-4 mt-6 bg-emerald-accent/20 rounded-lg text-emerald-accent font-bold">
+    Thank you! Your inquiry has been successfully sent. We will be in touch shortly.
+</p>
+            `
+        };
+
+        const contentDiv = document.getElementById('hub-content-area');
+        
+        // --- CORE HUB LOGIC ---
+
+        // Simple Markdown to HTML Parser
+        function parseMarkdown(md) {
+            let html = md.trim();
+
+            // 1. Blockquotes
+            html = html.replace(/^>\s*(.*)$/gm, (match, content) => {
+                let blockquoteContent = content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                return `<blockquote>${blockquoteContent}</blockquote>`;
+            });
+
+            // 2. Headings
+            html = html.replace(/^#\s*(.*)$/gm, '<h1>$1</h1>');
+            html = html.replace(/^##\s*(.*)$/gm, '<h2>$1</h2>');
+            html = html.replace(/^###\s*(.*)$/gm, '<h3>$1</h3>');
+
+            // 3. Horizontal Rule
+            html = html.replace(/^-{3,}$/gm, '<hr>');
+            
+            // 4. Tables
+            const tableRegex = /((?:\|.*?\n)+)/g;
+            html = html.replace(tableRegex, (tableMatch) => {
+                const rows = tableMatch.trim().split('\n').map(row => row.trim()).filter(row => row.startsWith('|'));
+                if (rows.length < 2) return tableMatch; 
+
+                const headerRow = rows[0].replace(/\|$/, '').split('|').slice(1).map(h => h.trim());
+                if (!rows[1].match(/^\s*\|(\s*[:-]+\s*\|)+\s*$/)) return tableMatch; 
+                const bodyRows = rows.slice(2);
+                
+                let tableHtml = '<table><thead><tr>';
+                headerRow.forEach(h => { tableHtml += `<th>${h}</th>`; });
+                tableHtml += '</tr></thead><tbody>';
+
+                bodyRows.forEach(rowStr => {
+                    const cells = rowStr.replace(/\|$/, '').split('|').slice(1).map(c => c.trim());
+                    tableHtml += '<tr>';
+                    cells.forEach(c => {
+                         let cellHtml = c.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                         tableHtml += `<td>${cellHtml}</td>`;
+                    });
+                    tableHtml += '</tr>';
+                });
+                tableHtml += '</tbody></table>';
+                return tableHtml;
+            });
+            
+            // 5. Lists (Unordered - * )
+            html = html.replace(/^\*\s*(.*)$/gm, '<li>$1</li>');
+            html = html.replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>');
+            
+            // 6. Bold Text
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            // 7. Remove any remaining asterisks
+            html = html.replace(/\*/g, ''); 
+            
+            // 8. Internal Asset Links (FIXED to use loadHubContent)
+            html = html.replace(/\[(.*?)\]\((.*?)\)/g, (match, text, file) => {
+                if (contentData.hasOwnProperty(file)) {
+                    return `<a href="#" data-file="${file}" class="text-blue-600 hover:text-blue-800 font-semibold" onclick="loadHubContent(event, '${file}')">${text}</a>`;
+                }
+                return match; 
+            });
+
+            // 9. Custom: Handle Accordion Content (for the web design page)
+            // This pulls the unique HTML structure for the pricing tiers out of the markdown parser.
+            const accordionRegex = /(<div class="grid md:grid-cols-1[^]*<\/p>)/;
+            html = html.replace(accordionRegex, '<div id="pricing-accordion-wrapper">$1</div>');
+
+
+            // 10. Paragraphs Cleanup
+            html = html.split('\n').map(line => {
+                line = line.trim();
+                if (line === '' || line.match(/<h[1-3]/i) || line.match(/<(ul|li|table|blockquote|hr|a|strong)/i)) {
+                    return line;
+                }
+                return `<p>${line}</p>`;
+            }).join('');
+            
+            html = html.replace(/<\/p><p>/g, '');
+            html = html.replace(/<ul>\s*<p>/g, '<ul>');
+            html = html.replace(/<\/p>\s*<\/ul>/g, '</ul>');
+            
+            return html;
+        }
+
+        // --- NEW: TOGGLE FUNCTION FOR PRICING ACCORDION ---
+        function togglePricing(tierId) {
+            const header = document.getElementById(tierId + '-header');
+            const content = document.getElementById(tierId + '-content');
+            
+            if (header && content) {
+                const isHidden = content.classList.contains('hidden');
+
+                // Close all other tiers
+                document.querySelectorAll('.price-accordion-header').forEach(h => {
+                    if (h.id !== header.id) h.classList.remove('active');
+                });
+                document.querySelectorAll('.price-accordion-content').forEach(c => {
+                    if (c.id !== content.id) c.classList.add('hidden');
+                });
+
+                if (isHidden) {
+                    content.classList.remove('hidden');
+                    header.classList.add('active');
+                } else {
+                    content.classList.add('hidden');
+                    header.classList.remove('active');
+                }
+            }
+        }
+        
+        // Function to load and render content within the Hub
+        window.loadHubContent = function(event, fileKey) {
+            if (event) event.preventDefault();
+            
+            const markdown = contentData[fileKey];
+            const contentDiv = document.getElementById('hub-content-area');
+
+            if (!markdown || !contentDiv) {
+                if (contentDiv) {
+                    contentDiv.innerHTML = `<h1>Error: Resource Not Found!</h1><p>The asset ${fileKey} could not be loaded.</p>`;
+                }
+                return;
+            }
+
+            contentDiv.innerHTML = parseMarkdown(markdown);
+            
+            // Update active state in sidebar
+            document.querySelectorAll('#hub-sidebar a').forEach(link => {
+                const isActive = (link.dataset.file === fileKey);
+                link.classList.toggle('sidebar-item-active', isActive);
+                link.classList.toggle('text-white', !isActive);
+            });
+            
+            // Re-bind form handler and toggle functions if needed
+            if (fileKey === 'contact_us' || fileKey === 'strategic_web_design') {
+                window.togglePricing = togglePricing; 
+                bindContactFormHandler();
+                
+                // Initialize the first tier to be open on the design page
+                if (fileKey === 'strategic_web_design') {
+                     const firstHeader = document.getElementById('tier-1-header');
+                     if (firstHeader) togglePricing('tier-1');
+                }
+            }
+
+
+            // Scroll to the top of the content area
+            const hubSection = document.getElementById('client-hub-section');
+            if (hubSection) {
+                 hubSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        function bindContactFormHandler() {
+            // NOTE: This targets the form embedded within the Hub content area
+            const form = document.getElementById('revel-contact-form-hub');
+            const successMessage = document.getElementById('revel-form-success-message-hub');
+
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(e.target);
+                    const response = await fetch(e.target.action, {
+                        method: form.method,
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        form.reset();
+                        successMessage.classList.remove('hidden');
+                        setTimeout(() => successMessage.classList.add('hidden'), 5000);
+                    } else {
+                        alert('Oops! There was an error sending your request. Please try again.');
+                    }
+                });
+            }
+        }
+        
+        // Function to hide public sections and show the Hub
+        window.showHub = function(event) {
+            if (event) event.preventDefault();
+            
+            const publicWrapper = document.getElementById('main-content-area');
+            const publicHeader = document.getElementById('public-header');
+            const hub = document.getElementById('client-hub-section');
+
+            // Hide public content wrapper
+            if (publicWrapper) publicWrapper.style.display = 'none';
+            
+            // Hide public header
+            if (publicHeader) publicHeader.style.display = 'none';
+
+            // Show the Hub section
+            if (hub) hub.style.display = 'block';
+
+            // FIX: Initialize Hub content to the Index view when the Hub is shown
+            loadHubContent(null, 'index');
+        };
+
+        // Function to show public sections and hide the Hub
+        window.hideHub = function(event) {
+            if (event) {
+                event.preventDefault();
+            }
+
+            const publicHeader = document.getElementById('public-header');
+            const hub = document.getElementById('client-hub-section');
+            const publicWrapper = document.getElementById('main-content-area');
+
+            // Hide the Hub section
+            if (hub) hub.style.display = 'none';
+            
+            // Show public content
+            if (publicWrapper) publicWrapper.style.display = 'block';
+            if (publicHeader) publicHeader.style.display = 'flex';
+            
+            // Scroll to the top of the home section
+            const homeSection = document.getElementById('home');
+            if (homeSection) {
+                homeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+
+        // --- APP INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Bind the form submission handler for the public contact form
+            const form = document.getElementById('revel-contact-form');
+            const successMessage = document.getElementById('revel-form-success-message');
+
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(e.target);
+                    const response = await fetch(e.target.action, {
+                        method: form.method,
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        form.reset();
+                        successMessage.classList.remove('hidden');
+                        setTimeout(() => successMessage.classList.add('hidden'), 5000);
+                    } else {
+                        alert('Oops! There was an error sending your request. Please try again.');
+                    }
+                });
+            }
+
+            // Ensure the initial view is the public site (hide hub, show header/main area)
+            hideHub(null); 
+        });
+    </script>
+</body>
+</html>
